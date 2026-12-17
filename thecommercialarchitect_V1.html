@@ -156,7 +156,7 @@ footer a{color:#55534E}
 <div id="nudge-read"></div>
 
 <div class="block">
- <a class="cta" href="#test"><div class="k">2-minute self-check</div><div class="h">Which leg of your flywheel is weakest?</div><div class="s">8 questions, two per leg. No sign-up. Your answers stay on your phone.</div></a>
+ <a class="cta" href="#test"><div class="k">2-minute quick check</div><div class="h">Take a quick check to load your suggestions</div><div class="s">8 questions, two per leg. No sign-up. Your answers stay on your phone.</div></a>
 </div>
 
 <div class="block" id="archive">
@@ -233,8 +233,8 @@ footer a{color:#55534E}
 <!-- TEST -->
 <div id="v-test" style="display:none">
  <a class="back" href="#">← Back to the wheel</a>
- <div class="sec">Self-check</div>
- <h3>Which leg of your flywheel is weakest?</h3>
+ <div class="sec">Quick check</div>
+ <h3>Take a quick check to load your suggestions</h3>
  <p class="sub">Two questions for each leg. Pick an answer and you will see why. Nothing is sent anywhere.</p>
  <div id="quiz"></div>
 </div>
@@ -331,7 +331,7 @@ function renderPanel(){const el=document.getElementById('panel');document.getEle
  const pm=document.getElementById('pmore');if(pm)pm.onclick=()=>{pshown+=12;renderPanel()}}
 
 /* READING NUDGE: points to the self-check, never to money */
-function renderNudge(){document.getElementById('nudge-read').innerHTML=READ.size>=5?'<div class="nudge">You have read '+READ.size+' posts here. Ready to see which leg of your flywheel is weakest? <a href="#test">Take the 2-minute self-check</a>.</div>':''}
+function renderNudge(){document.getElementById('nudge-read').innerHTML=READ.size>=5?'<div class="nudge">You have read '+READ.size+' posts here. Want posts picked for you? <a href="#test">Take the 2-minute quick check</a>.</div>':''}
 
 /* ARCHIVE */
 let cat='all',q='',sort='new',shown=30;
@@ -364,7 +364,7 @@ function renderQuiz(){const el=document.getElementById('quiz');
  if(qi>=QZ.length){const legs=['P','D','K','X'];const w=legs.slice().sort((a,b)=>(score[a]||0)-(score[b]||0))[0];const tot=legs.reduce((s,f)=>s+(score[f]||0),0);
   set('tca_test',JSON.stringify(score));
   el.innerHTML='<div class="qbox"><div class="qn">Your result</div><div class="qt">'+tot+' of '+QZ.length+'</div>'+legs.map(f=>'<div class="res"><span>'+BX[f].n+'</span><b>'+(score[f]||0)+' / 2</b></div>').join('')+
-  '<p class="why" style="margin-top:14px">Your weakest leg: <b style="color:#1A1A1A;font-weight:600">'+BX[w].n+'</b>. Here are your three posts for this week.</p></div>'+by(w).filter(p=>!READ.has(p.id)).slice(0,3).map(card).join('')+
+  '<p class="why" style="margin-top:14px">Start with <b style="color:#1A1A1A;font-weight:600">'+BX[w].n+'</b>. Here are your three suggested posts for this week.</p></div>'+by(w).filter(p=>!READ.has(p.id)).slice(0,3).map(card).join('')+
   '<button class="btn" onclick="qi=0;score={};renderQuiz()">Take it again after reading</button>';return}
  const z=QZ[qi];ans=false;
  el.innerHTML='<div class="qbox"><div class="qn">Question '+(qi+1)+' of '+QZ.length+' · '+BX[z.f].n+'</div><div class="prog" style="margin-bottom:14px"><i style="width:'+Math.round(100*qi/QZ.length)+'%"></i></div><div class="qt">'+esc(z.q)+'</div>'+z.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'<div id="why"></div></div>';
