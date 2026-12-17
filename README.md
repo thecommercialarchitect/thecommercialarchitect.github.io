@@ -1,2 +1,2 @@
 # thecommercialarchitect.github.io
-Github version of the CCPI frontend site V1
+V1 of the frontend
